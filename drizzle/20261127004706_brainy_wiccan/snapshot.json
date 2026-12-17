@@ -1,0 +1,78 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "29226e82-2523-4c63-8a3a-de9c63640cd2",
+  "prevIds": [
+    "cf640b05-2ef3-4b74-bfe9-80395af7dd74"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "post_privacy"
+      ],
+      "writes": [
+        "s|enum|public.post_privacy",
+        "n|enum|public.post_privacy",
+        "e|enum|public.post_privacy",
+        "n|type|public.post_privacy"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "posts",
+        "privacy"
+      ],
+      "writes": [
+        "s|col|public.posts.privacy",
+        "n|col|public.posts.privacy",
+        "e|col|public.posts.privacy"
+      ],
+      "reads": [
+        "n|tbl|public.posts",
+        "n|sch|public",
+        "n|enum|public.post_privacy"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "post_privacy",
+        "values": [
+          "public",
+          "private",
+          "subscribed"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "posts",
+        "name": "privacy",
+        "type": "post_privacy",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'public'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

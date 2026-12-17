@@ -34,3 +34,23 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Run the database
+
+docker run -d --name postgres-db -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=app_db -p 5432:5432
+
+## Generate schema
+
+pnpm drizzle-kit generate
+
+## Create migration (create a table)
+
+pnpm drizzle-kit migrate
+
+## Update table
+
+pnpm drizzle-kit push
+
+## Hit the existing db
+
+sudo docker start 55417521b252
