@@ -10,12 +10,12 @@ import { FeedClient } from "@/components/viewPosts/viewPost.component";
 import FeedPage from "@/components/viewPosts";
 import LoginPage from "@/components/login";
 import SigninPage from "@/components/createUser";
+import CreateGroupModalButton from "@/components/createGroup";
 
 export default function TestPage() {
   return (
     <div>
-      <CreateComment postId={1} defaultCreatorId={"1"} />
-      <ViewComments _postId={1} />
+      <CreateGroupModalButton />
     </div>
   )
 }

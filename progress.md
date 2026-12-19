@@ -6,11 +6,13 @@
 - - view post -> tested
 - - create post -> tested
 - - - create upvote/downvote -> tested
-- - - create comment -> ??
+- - - create comment -> tested
 - - view profile
 - create group
 - - view group
 - - add member to group
+
+- - replace view comments action with endpoint
 
 
 ## flow
